@@ -18,7 +18,7 @@ module.exports = {
           },
           user_id: {
               type: Sequelize.BIGINT,
-              allowNull: false,
+              allowNull: true,
               unique: true,
               references:{
                 model: 'users',
@@ -52,6 +52,10 @@ module.exports = {
               type: Sequelize.DATEONLY,
               allowNull: true,
           },
+            termination_date: {
+                type: Sequelize.DATEONLY,
+                allowNull: true
+            },
           department_id: {
               type: Sequelize.BIGINT,
               allowNull: false,

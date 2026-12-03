@@ -16,6 +16,7 @@ Department.init(
         name: {
             type: DataTypes.STRING(100),
             allowNull: false,
+            unique: true,
         },
         description: {
             type: DataTypes.STRING(255),

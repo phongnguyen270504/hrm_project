@@ -14,7 +14,7 @@ Employee.init({
     },
     user_id: {
         type: DataTypes.BIGINT,
-        allowNull: false,
+        allowNull: true,
         unique: true,
     },
     employee_code: {
@@ -41,6 +41,10 @@ Employee.init({
     hire_date: {
         type: DataTypes.DATEONLY,
         allowNull: true,
+    },
+    termination_date: {
+        type: DataTypes.DATEONLY,
+        allowNull: true
     },
     department_id: {
         type: DataTypes.BIGINT,
