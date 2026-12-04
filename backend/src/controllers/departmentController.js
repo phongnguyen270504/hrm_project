@@ -38,7 +38,10 @@ const createDepartment = async (req, res) => {
     try {
         const {departmentName, departmentDescription, departmentLocation} = req.body;
         if(typeof departmentName !== 'string' || departmentName.trim() === ''){
-            return res.status(400).json({ error: 'Tên phòng ban không được để trống' });
+            return res.status(400).json({ 
+                error: 'Tên phòng ban không được để trống', 
+                dataBody: {...req.body }
+            });
         }
 
         const department = await departmentService.createDepartment({departmentName, departmentDescription, departmentLocation});
@@ -57,8 +60,55 @@ const createDepartment = async (req, res) => {
     }
 }
 
+const updateDepartment = async (req, res)=>{
+    try {
+        const departmentId = req.params.id;
+
+        const {departmentName, departmentDescription, departmentLocation} = req.body;
+
+        if(typeof departmentName !== 'string' || departmentName.trim() === '') {
+            return res.status(400).json({ 
+                error: 'Tên phòng ban không được để trống', 
+                dataBody: {...req.body }
+            });
+        }
+
+        const department = await departmentService.updateDepartment(departmentId, {departmentName, departmentDescription, departmentLocation});
+
+        res.status(200).json({
+            message: 'Thông tin phòng ban được cập nhật thành công',
+            data: {
+                id: department.id,
+                name: department.name,
+                description: department.description,
+                location: department.location,
+            }
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(error.statusCode || 500).json({ message: error.message || 'Lỗi máy chủ' });
+    }
+}
+
+const deleteDepartment = async (req, res) => {
+    try{
+        const departmentId= req.params.id;
+
+        await departmentService.deleteDepartment(departmentId);
+
+        res.status(200).json({
+            message: 'Phòng ban đã được xóa thành công',
+        });
+    }catch(error){
+        res.status(error.statusCode || 500).json({ message: error.message || 'Lỗi máy chủ' });
+    }
+}
+
 module.exports = {
     createDepartment,
     getAllDepartments,
     getDepartmentById,
+    updateDepartment,
+    deleteDepartment,
 };
